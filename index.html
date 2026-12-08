@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>里山農園記 〜和みの収穫録〜</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 和風明朝＆ゴシック -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --washi-bg: #f6f1e3;
+      --washi-card: #fcf9f2;
+      --sumi: #2c241d;
+      --matcha: #4b6b43;
+      --matcha-dark: #354e2f;
+      --shu: #b83b2a;
+      --kin: #c59b27;
+      --tsuchi: #5c4033;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      background-color: var(--washi-bg);
+      color: var(--sumi);
+      /* 和紙風の繊細なノイズ＆市松模様の透かし */
+      background-image: 
+        radial-gradient(rgba(92, 64, 51, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(75, 107, 67, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      user-select: none;
+    }
+
+    .font-mincho {
+      font-family: 'Shippori Mincho', serif;
+    }
+
+    /* 和風木枠・掛け軸風ボーダー */
+    .washi-box {
+      background-color: var(--washi-card);
+      border: 2px solid #8c6d53;
+      box-shadow: 0 4px 12px rgba(44, 36, 29, 0.08), inset 0 0 18px rgba(214, 198, 170, 0.35);
+      border-radius: 10px;
+    }
+
+    /* 畑の畝（うね）デザイン */
+    .farm-plot {
+      background: linear-gradient(180deg, #6b4c3b 0%, #52382a 100%);
+      border: 3px solid #3e271c;
+      box-shadow: inset 0 4px 8px rgba(0,0,0,0.45), 0 3px 0 #3e271c;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .farm-plot::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(255, 235, 205, 0.18);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .farm-plot:active {
+      transform: scale(0.95);
+    }
+    .farm-plot.ready {
+      background: linear-gradient(180deg, #7a583b 0%, #5c4028 100%);
+      border-color: var(--kin);
+      box-shadow: 0 0 15px rgba(197, 155, 39, 0.65), inset 0 0 10px rgba(255, 223, 107, 0.4);
+      animation: pulseGold 1.6s infinite;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* 収穫・水やり時のポップアップ文字 */
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-42px) scale(1.15); }
+    }
+    .float-text {
+      position: absolute;
+      pointer-events: none;
+      font-weight: bold;
+      animation: floatUp 0.85s ease-out forwards;
+      z-index: 30;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.65);
+    }
+
+    /* 家紋・落款風スタンプ */
+    .hanko {
+      border: 2px solid var(--shu);
+      color: var(--shu);
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      line-height: 1.1;
+      transform: rotate(-3deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- エラー・お知らせトースト -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full shadow-lg text-white font-bold text-sm transition-all"></div>
+
+  <!-- ========== 1. ログイン画面（未ログイン時） ========== -->
+  <div id="login-screen" class="flex-1 flex items-center justify-center p-4">
+    <div class="washi-box max-w-md w-full p-8 text-center relative">
+      <div class="mb-3">
+        <span class="hanko text-xs">里山開墾録</span>
+      </div>
+      <div class="text-5xl mb-3">🌾⛩️🍵</div>
+      <h1 class="font-mincho text-3xl font-extrabold tracking-wider text-[#2c241d] mb-2">
+        里山農園記
+      </h1>
+      <p class="font-mincho text-sm text-[#6b5a49] mb-6">
+        〜 四季を耕し、実りを紡ぐ和みの収穫録 〜
+      </p>
+
+      <div class="bg-[#efe7d4] rounded-lg p-4 mb-6 text-left text-xs text-[#4a3e33] space-y-1.5 border border-[#d6c6aa]">
+        <p class="font-bold text-[#354e2f]">📜 遊び方と特徴</p>
+        <p>・九つの田畑を耕し、稲や茶葉・黄金の柚子を育てよう</p>
+        <p>・畑をタップして「水やり」すると成長が早まります</p>
+        <p>・あなたの農園データはクラウドに自動保存され、いつでも続きから遊べます</p>
+      </div>
+
+      <button id="btn-google-login" class="w-full py-3.5 px-6 rounded-lg bg-[#4b6b43] hover:bg-[#354e2f] text-white font-bold shadow-md transition flex items-center justify-center gap-3 cursor-pointer">
+        <svg class="w-5 h-5 bg-white rounded-full p-0.5" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6
